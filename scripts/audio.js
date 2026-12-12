@@ -1,9 +1,18 @@
-window.addEventListener("DOMContentLoaded", function () {
-    backgroundMusic.volume = 0.1;
-    backgroundMusic.play();
-});
-
 const backgroundMusic = new Audio('sounds/ratEncounter.mp3');
+
+backgroundMusic.volume = 0.2;
+backgroundMusic.loop = true;
+
+function startMusic() {
+    backgroundMusic.play().then(() => {
+        window.removeEventListener("click", startMusic);
+        window.removeEventListener("keydown", startMusic);
+    }).catch(console.error);
+}
+
+window.addEventListener("click", startMusic);
+window.addEventListener("keydown", startMusic);
+
 const cheeseEatSound = new Audio('sounds/RatEatCheese.mp3');
 const meow1 = new Audio('sounds/meow1.mp3'),
     meow2 = new Audio('sounds/meow2.mp3'),
@@ -25,6 +34,6 @@ function stopSound() {
 }
 
 function pianoMan() {
-    piano.volume = 0.1;
+    piano.volume = 0.4;
     piano.play();
 }
